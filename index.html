@@ -3145,7 +3145,7 @@ async function deleteGroup(){
         
         <button class='blue button' onclick='AddToSentences(document.getElementById("addingSelect").value, sentenceToAdd)'>Add</button>
 
-        <p class="text">
+        <p id="copying-data" class="text">
             If you want to move your data to a different device or browser, click 'copy data' button. It will copy to your clipboard encoded information about all your saved names, pronouns and testing sentences. On mobile your clipboard may have too small capacity, so if button seems to not work or code you have in the clipboard doesn't end with words 'code is complete', click the 'render code' button. It will allow you to copy code manually in smaller parts.
         </p>
         
@@ -3156,7 +3156,7 @@ async function deleteGroup(){
         <textarea id="renderArea" rows="30" class="gray rounded"></textarea>
 
         <p class="text">
-            If you already have code copied from the other browser/device, paste it below. But have in mind that replacing data will overwrite all changes that you've made here. And don't paste here anything which wasn't supposed to be here, including the code from the old version, since we slightly changed the data encoding to encorporate new features.
+            If you already have code copied from the other browser/device, paste it below. But have in mind that replacing the data will overwrite all changes that you've made here. And don't paste here anything which wasn't supposed to be here, including the code from the old version, since we slightly changed the data encoding to encorporate new features.
         </p>
 
         <textarea id="pasteArea" rows="10" class="gray rounded" aria-label="Paste encoded data. More details above."></textarea>
@@ -3282,5 +3282,6 @@ async function deleteGroup(){
         }
     }
 </script>
+
 
 </html>
