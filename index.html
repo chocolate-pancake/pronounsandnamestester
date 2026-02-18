@@ -274,6 +274,7 @@
         #pronouns-table td {
             max-width: 60vw;
             overflow-wrap: break-word;
+            hyphens: manual;
         }
 
         .left {
@@ -528,6 +529,18 @@
 
             #confirm {
                 left: 80%;
+            }
+        }
+
+        @media (max-width: 1300px) {
+
+            body, main, #editor, #undoables {
+                overflow: visible;
+            }
+
+            #undo-button {
+                position: sticky;
+                top: 10px;
             }
         }
 
@@ -840,6 +853,8 @@
     let reflexiveElements = [];
     let pluralElements = [];
     let br = document.createElement('br');
+    let wbr = document.createElement('wbr');
+    let setIDcounter = 1;
     let name;
     let subjectPronoun, objectPronoun, possesiveDeterminer, possesivePronoun, reflexivePronoun;
     let plural = [];
@@ -1293,18 +1308,6 @@
     }
 
     function testResults(form){
-        // if(namesElements.length === 0){
-        //     namesElements.push(document.getElementById("name1"));
-        // }
-        // if(setsElements.length === 0){
-        //     setsElements.push(document.getElementById("set1"));
-        //     subjectElements.push(document.getElementById('subject1'));
-        //     objectElements.push(document.getElementById('object1'));
-        //     determinerElements.push(document.getElementById('determiner1'));
-        //     possesiveElements.push(document.getElementById('possesive1'));
-        //     reflexiveElements.push(document.getElementById('reflexive1'));
-        //     pluralElements.push(document.getElementById('plural1'));
-        // }
         name = [];
         name.push(0);
         for(let i = 0; i < namesElements.length; i += 1){
@@ -1313,12 +1316,6 @@
             }
         }
         if(name.length === 1){
-            // name.push('this person');
-            // name.push('that person');
-            // name.push('this individual');
-            // name.push('that individual');
-            // name.push('this human being');
-            // name.push('that human being');
             for(let i = 0; i < namesSuggestions.get(currentGroup).length; i ++){
                 name.push(namesSuggestions.get(currentGroup)[i]);
             }
@@ -1330,9 +1327,6 @@
             }
         }
         if(subjectPronoun.length === 0){
-            // for(let i = 1; i < name.length; i += 1){
-            //     subjectPronoun.push(name[i]);
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 subjectPronoun.push(pronounsSuggestions.get(currentGroup)[i][0]);
             }
@@ -1344,9 +1338,6 @@
             }
         }
         if(objectPronoun.length === 0){
-            // for(let i = 1; i < name.length; i += 1){
-            //     objectPronoun.push(name[i]);
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 objectPronoun.push(pronounsSuggestions.get(currentGroup)[i][1]);
             }
@@ -1358,9 +1349,6 @@
             }
         }
         if(possesiveDeterminer.length === 0){
-            // for(let i = 1; i < name.length; i += 1){
-            //     possesiveDeterminer.push(name[i] + "'s");
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 possesiveDeterminer.push(pronounsSuggestions.get(currentGroup)[i][2]);
             }
@@ -1372,9 +1360,6 @@
             }
         }
         if(possesivePronoun.length === 0){
-            // for(let i = 1; i < name.length; i += 1){
-            //     possesivePronoun.push(name[i] + "'s");
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 possesivePronoun.push(pronounsSuggestions.get(currentGroup)[i][3]);
             }
@@ -1386,9 +1371,6 @@
             }
         }
         if(reflexivePronoun.length === 0){
-            // for(let i = 1; i < name.length; i += 1){
-            //     reflexivePronoun.push(name[i] + 'self');
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 reflexivePronoun.push(pronounsSuggestions.get(currentGroup)[i][4]);
             }
@@ -1400,9 +1382,6 @@
             }
         }
         if(plural.length < subjectPronoun.length){
-            // for(let i = plural.length; i < subjectPronoun.length; i++){
-            //     plural.push(0);
-            // }
             for(let i = 0; i < pronounsSuggestions.get(currentGroup).length; i ++){
                 plural.push(pronounsSuggestions.get(currentGroup)[i][5]);
             }
@@ -1791,23 +1770,30 @@
         for(let i = 0; i < pronounsSuggestions.get(groups[q]).length; i += 1){
             let tr = document.createElement('tr');
             let td1 = document.createElement('td');
-            let set = `${pronounsSuggestions.get(groups[q])[i][0]}/${pronounsSuggestions.get(groups[q])[i][1]}/${pronounsSuggestions.get(groups[q])[i][2]}/${pronounsSuggestions.get(groups[q])[i][3]}/${pronounsSuggestions.get(groups[q])[i][4]}`;
+            for(let j = 0; j < 4; j ++){
+                td1.append(document.createTextNode(`${pronounsSuggestions.get(groups[q])[i][j]}/`));
+                td1.append(wbr.cloneNode());
+            }
+            td1.append(document.createTextNode(`${pronounsSuggestions.get(groups[q])[i][4]}`));
+            //let set = `${pronounsSuggestions.get(groups[q])[i][0]}/${pronounsSuggestions.get(groups[q])[i][1]}/${pronounsSuggestions.get(groups[q])[i][2]}/${pronounsSuggestions.get(groups[q])[i][3]}/${pronounsSuggestions.get(groups[q])[i][4]}`;
             if(pronounsSuggestions.get(groups[q])[i][5] === '0'){
-                set += ', singular';
+                td1.append(document.createTextNode(', singular'));
             }
             else {
-                set += ', plural';
+                td1.append(document.createTextNode(', plural'));
             }
-            td1.append(document.createTextNode(set));
+            // td1.append(document.createTextNode(set));
             let td2 = document.createElement('td');
             let setInLocal = `${pronounsSuggestions.get(groups[q])[i][0]}, ${pronounsSuggestions.get(groups[q])[i][1]}, ${pronounsSuggestions.get(groups[q])[i][2]}, ${pronounsSuggestions.get(groups[q])[i][3]}, ${pronounsSuggestions.get(groups[q])[i][4]}, ${pronounsSuggestions.get(groups[q])[i][5]}`;
             let button = document.createElement('button');
             button.setAttribute('type', 'button');
             button.setAttribute('class', 'violet smallButton');
-            button.setAttribute('onClick', `removeSet(\`${set}\`, \`${setInLocal}\`)`);
+            button.setAttribute('onClick', `removeSet(\`tableSet${setIDcounter}\`, \`tableSet${setIDcounter + 1}\`, \`${setInLocal}\`)`);
             button.append(document.createTextNode('Delete'));
             td2.append(button);
             tr.append(td1, td2);
+            tr.setAttribute('id', 'tableSet' + setIDcounter);
+            setIDcounter += 1;
             pronounsTable.append(tr);
         }
         pronounsTables.set(groups[q], pronounsTable);
@@ -2324,7 +2310,7 @@ async function deleteGroup(){
                 break;
             }
         }
-        elementsBackup.push([namesTables.get(currentGroup).childNodes[index], `namesTables.get("${currentGroup}")`, namesTables.get(currentGroup).childNodes[index + 1]]);
+        elementsBackup.push([namesTables.get(currentGroup).childNodes[index], namesTables.get(currentGroup), namesTables.get(currentGroup).childNodes[index + 1]]);
         namesTables.get(currentGroup).removeChild(namesTables.get(currentGroup).childNodes[index]);
         namesSuggestions.get(currentGroup).splice(index, 1);
         let list = localStorage.getItem('namesNew');
@@ -2376,21 +2362,23 @@ async function deleteGroup(){
         namesInput.value = '';
     }
 
-    function removeSet(setInTable, set){
+    function removeSet(setID, nextSetID, set){
         if(pronounsSuggestions.get(currentGroup).length === 1){
             notify("It's the last set in this group, you can't delete it.");
             return;
         }
         BackUp();
         let index;
+        let deletedSet = document.getElementById(setID);
+        let nextSet = document.getElementById(nextSetID);
         for(let i = 0; i < pronounsTables.get(currentGroup).childNodes.length; i += 1){
-            if(pronounsTables.get(currentGroup).childNodes[i].childNodes[0].textContent === setInTable){
+            if(pronounsTables.get(currentGroup).childNodes[i].childNodes[0] === deletedSet){
                 index = i;
                 break;
             }
         }
-        elementsBackup.push([pronounsTables.get(currentGroup).childNodes[index], `pronounsTables.get('${currentGroup}')`, pronounsTables.get(currentGroup).childNodes[index + 1]]);
-        pronounsTables.get(currentGroup).removeChild(pronounsTables.get(currentGroup).childNodes[index]);
+        elementsBackup.push([deletedSet, pronounsTables.get(currentGroup), nextSet]);
+        pronounsTables.get(currentGroup).removeChild(deletedSet);
         pronounsSuggestions.get(currentGroup).splice(index, 1);
 
         let list = localStorage.getItem('pronounsNew');
@@ -2929,8 +2917,12 @@ async function deleteGroup(){
         <p id='sets'></p>
         <button type='button' class='violet button' onClick='addSet()'>Add next</button><br>
 
+        <button type="button" class="blue button" id="aria-button" onclick="disableAnimation()" aria-label="click before testing to disable writing animation, so your screen reader won't have problems with accesing test results">Disable animation</button>
+
+        <button type="button" class='blue bigButton' onClick='testResults(this.form)' id="test">Test</button>
+        
         <p class="text">
-            Tip: if you add the same name or set multiple times, it will appear in test results more often.
+            Some tips:
         </p>
 
         <p class="text">
@@ -2938,12 +2930,20 @@ async function deleteGroup(){
         </p>
 
         <p class="text">
+            You may use the name fields to test out other things, like honorifics and gender or species descriptors. Examples: "Mr. Dennis", "Mx. Lily", "that enby", "this demigirl", "the alien".
+        </p>
+
+        <p class="text">
+            If you add the same name or set multiple times, it will appear in the test results more often.
+        </p>
+
+        <p class="text">
             Pressing 'clear' on additional, already empty inputs will remove them from the page.
         </p>
 
-        <button type="button" class="blue button" id="aria-button" onclick="disableAnimation()" aria-label="click before testing to disable writing animation, so your screen reader won't have problems with accesing test results">Disable animation</button>
-
-        <button type="button" class='blue bigButton' onClick='testResults(this.form)' id="test">Test</button>
+        <p class="text">
+            If some sentences are triggering or making you uncomfortable, you may delete them in the personalisation mode.
+        </p>
     </form>
 
     <button id='editorbutton' type='button' class='green button' onClick='tryEditor()'>Personalise</button><br>
@@ -3000,6 +3000,18 @@ async function deleteGroup(){
                 <button class="green button group" id="group-button" onclick="renameGroup()">Rename</button>
             </div>
         </div>
+
+        <div id="undoables">
+
+        <p class="text" id="undo">
+            If you delete something on accident, click here (ctrl + z on QWERTY keyboard or ctrl + y on QWERTZ work as well):
+        </p>
+        
+        <button id="undo-button" class='green button' onclick='undo()' aria-labelledby="undo">Undo</button>
+
+        <p class="text">
+            Right now undoing doesn't automatically update the code for generating suggestions, so you should refresh the page after you undo all unwanted changes.
+        </p>
 
 
         <h2 class="text">
@@ -3092,6 +3104,8 @@ async function deleteGroup(){
 
         <p class="text" id="sentences"></p>
 
+        </div>
+
         <p class="text" id="addingSentences">
             Write new testing sentences about yourself, but as you were named Jake and used xe/xem/xyr/xyrs/xemself pronouns. Every name, pronoun and verbs 'has', 'is' and 'was' coming directly after your pronouns (not name) write all in capital letters. Endings 's', 'es' or 'ies' of verbs related to your pronouns also write in capital letters and put after them symbol '#' without a space before it. The same symbol put before words in capital letters, if they are on the begining of the sentence (unless you don't want them to start with a capital letter). To make tests feel less artifical always make sentences on names list a form of introduction and avoid giving similiar informations in sentences on different lists. For higher integrity of generated passages you can add multiple sentences at once (we advise to keep their number under four, so they won't overflow the container). Before submitting make sure you haven't done any mistakes, as you won't be able to directly edit the text once it's added.
         </p>
@@ -3101,7 +3115,7 @@ async function deleteGroup(){
         </p>
 
         <p class="text">
-            #JAKE works with us too. #XE doES#n't have time to meet you right now, XE IS talking with our boss. #XE trIES# to convince her to give us more achievable deadlines for our projects and she seems to slowly give in. #XE really makeS# world a better place.
+            #JAKE works with us too. #XE doES#n't have time to meet you right now, XE IS talking with our boss. #XE trIES# to convince her to give us more achievable deadlines for our projects and she seems to slowly give in. #XE really makeS# the world a better place.
         </p>
 
         <textarea id="area" cols="75" rows="5" class="gray rounded" oninput="renderForUser()" aria-label="Add new testing sentences according to rules described above"></textarea>
@@ -3131,14 +3145,8 @@ async function deleteGroup(){
         
         <button class='blue button' onclick='AddToSentences(document.getElementById("addingSelect").value, sentenceToAdd)'>Add</button>
 
-        <p class="text" id="undo">
-            If you deleted something on accident, click here (ctrl + z on QWERTY keyboard or ctrl + y on QWERTZ work as well):
-        </p>
-        
-        <button class='green button' onclick='undo()' aria-labelledby="undo">Undo</button>
-
         <p class="text">
-            If you want to move your data to a different device or browser, click 'copy data' button. It will copy to your clipboard encoded information about all your saved names, pronouns and testing sentences. On mobile your clipboard may have too small capacity, so if button seems to not work or code you have in clipboard doesn't end with words 'code is complete', click 'render code' button. It will allow you to copy code manually in smaller parts.
+            If you want to move your data to a different device or browser, click 'copy data' button. It will copy to your clipboard encoded information about all your saved names, pronouns and testing sentences. On mobile your clipboard may have too small capacity, so if button seems to not work or code you have in the clipboard doesn't end with words 'code is complete', click the 'render code' button. It will allow you to copy code manually in smaller parts.
         </p>
         
         <button class='green button' onclick='copyData()' aria-label="Copy encoded data. More details above.">Copy data</button>
@@ -3166,11 +3174,11 @@ async function deleteGroup(){
 
 
     <p class="text">
-        If you like our Tester, please consider <a href="https://docs.google.com/forms/d/e/1FAIpQLScvDv6MsTZucNfDJ-t3f5vvuekw5Pwmj6BXQkBhHxUOH0nYsQ/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer">filling out a short feedback form</a> to let us know about it! We deeply appreciate every response, it helps us better understand how you use our app and makes us motivated to not abandon this project and find some free time to improve it according to your needs.
+        Thank you to everybody who filled out our feedback form! We decided to close it for now, since we started getting so many responses lately that it got overwhelming to go through them all. We're astonished that so many folks find our project useful and we will try to find some time every once in a while to implement some of your suggestions. If you still have any ideas for new features, need some help in navigating the site, encountered a bug or just want to say thank you, feel free to email us!
     </p>
-
+<!-- If you like our Tester, please consider <a href="https://docs.google.com/forms/d/e/1FAIpQLScvDv6MsTZucNfDJ-t3f5vvuekw5Pwmj6BXQkBhHxUOH0nYsQ/viewform?usp=sf_link" target="_blank" rel="noopener noreferrer">filling out a short feedback form</a> to let us know about it! We deeply appreciate every response, it helps us better understand how you use our app and makes us motivated to not abandon this project and find some free time to improve it according to your needs. -->
     <p class="text">
-        Several poeople have pointed out that there are some grammatical errors on the site. We already corrected as many as we could find, but the rest slips under our radar (probably because English is our second language). So if you notice any mistake, please let us know through email or feedback form what it is, so we can correct it. Note that because of the way the data is currently stored, you won't see changes we make to testing sentences, unless you reset your data to default or use incognito mode.
+        Several poeople have pointed out that there are some grammatical errors on the site. We already corrected as many as we could find, but the rest slips under our radar (English is our second language). So if you notice any mistake, please let us know what it is, so we can correct it. Note that because of the way the data is currently stored, you won't see changes we make to testing sentences, unless you reset your data to default or use incognito mode.
     </p>
 
     <p class="text">
@@ -3205,7 +3213,7 @@ async function deleteGroup(){
             </div>
         </div>
         <p class="text">
-            ©2022-2025 <a href="https://przewodnikpomnogosci.pl/en/the-rainbow-chaos-system" target="_blank" rel="noopener noreferrer">The Rainbow Chaos System</a>. Content available under <a href="https://oql.avris.it/license/v1.1" target="_blank" rel="noopener noreferrer">Opinionated Queer License</a>.
+            ©2022-2026 <a href="https://przewodnikpomnogosci.pl/en/the-rainbow-chaos-system" target="_blank" rel="noopener noreferrer">The Rainbow Chaos System</a>. Content available under <a href="https://oql.avris.it/license/v1.1" target="_blank" rel="noopener noreferrer">Opinionated Queer License</a>.
         </p>
     </footer> 
 
